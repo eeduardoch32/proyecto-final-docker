@@ -68,12 +68,12 @@ Configurar los datos de conexión a las bases de datos en los archivos .env o en
 
 Ejemplo para POSTGRES:
 
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_DB=bd_callcenter
+- POSTGRES_USER=postgres
+- POSTGRES_PASSWORD=postgres
+- POSTGRES_DB=bd_callcenter
 
 Ejemplo para MongoDB:
 
-MONGO_USER=root
-MONGO_PASS=123456
-MONGO_DB=db_callcenter
+- MONGO_USER=root
+- MONGO_PASS=123456
+- MONGO_DB=db_callcenter
