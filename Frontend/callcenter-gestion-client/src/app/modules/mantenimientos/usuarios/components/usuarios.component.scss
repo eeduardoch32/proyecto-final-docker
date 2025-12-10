@@ -1,0 +1,19 @@
+::ng-deep .p-calendar {
+  width: 200px !important;   // controla el ancho del input
+}
+
+::ng-deep .p-datepicker {
+  font-size: 0.85rem;        // reduce tamaño del popup calendario
+}
+
+
+.cobertura-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; // izquierda label, derecha valor
+  gap: 1rem;
+  align-items: center;
+
+  label {
+    font-weight: bold;
+  }
+}

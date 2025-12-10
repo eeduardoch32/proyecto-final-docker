@@ -1,0 +1,78 @@
+<br/>
+<p-button label="Nueva Campaña-Entidad" icon="pi pi-plus" (click)="openNew()" styleClass="p-button-success mb-3"></p-button>
+
+<p-table [value]="entidadesCampanias">
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="razon_social">Entidad <p-sortIcon field="razon_social"></p-sortIcon></th>
+      <th pSortableColumn="nom_campania">Campaña <p-sortIcon field="nom_campania"></p-sortIcon></th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.razon_social }}</td>
+      <td>{{ row.nom_campania }}</td>
+      <td>
+        <span [ngClass]="{'text-green-600': row.activo === true, 'text-red-600': row.activo === false}">
+            {{ row.activo === true ? 'Activo' : 'Inactivo' }}
+          </span>
+      </td>
+      <td>
+
+        <button pButton icon="pi pi-pencil" (click)="editEntidad(row)" class="p-button-sm mr-2"></button>
+        <button pButton icon="pi pi-trash" (click)="deleteEntidadConfirm(row)" class="p-button-danger p-button-sm"></button>
+      </td>
+
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Campaña-Entidad" [(visible)]="entidadDialog" [modal]="true" [style]="{width: '700px', height:'550px'}">
+  <div class="p-fluid">
+
+      <div class="p-field">
+      <label for="entidades">Entidad</label>
+        <p-dropdown
+          [options]="entidades"
+          optionLabel="razon_social"
+          optionValue="id_entidad"
+          [(ngModel)]="campaniaEntidad.id_entidad"
+          [disabled]="isEdit"
+          placeholder="Seleccione Entidad">
+        </p-dropdown>
+    </div>
+
+    <div class="field">
+      <label for="campania">Campaña</label>
+      <p-dropdown
+        [options]="campanias"
+        optionLabel="nom_campania"
+        optionValue="id_campania"
+        [(ngModel)]="campaniaEntidad.id_campania"
+        [disabled]="isEdit"
+        placeholder="Seleccione Campaña">
+      </p-dropdown>
+    </div>
+
+
+    <div class="field">
+      <label for="activo">Estado</label>
+      <p-dropdown
+        id="activo"
+        [options]="estados"
+        [(ngModel)]="campaniaEntidad.activo"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Seleccione estado">
+      </p-dropdown>
+    </div>
+
+  </div>
+  <p-footer>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveEntidad()" autofocus></button>
+  </p-footer>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>

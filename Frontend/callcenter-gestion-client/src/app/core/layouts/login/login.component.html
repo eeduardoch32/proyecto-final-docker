@@ -1,0 +1,45 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Iniciar Sesión</h2>
+
+    <!-- Paso 1: Usuario y Contraseña -->
+    <form *ngIf="!mostrar2FA" (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" [(ngModel)]="password" name="password" required />
+      </div>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <!-- Paso 2: Código 2FA -->
+      <div *ngIf="mostrar2FA">
+      <div class="form-group">
+        <label for="codigo2FA">Código 2FA</label>
+        <div class="otp-container">
+          <input *ngFor="let digit of otpDigits; let i = index; trackBy: trackByIndex"
+                 type="text"
+                 maxlength="1"
+                 pattern="[0-9]*"
+                 inputmode="numeric"
+                 [(ngModel)]="otpDigits[i]"
+                 name="otp{{i}}"
+                 (input)="onInput($event, i)"
+                 (keydown)="onKeyDown($event, i)">
+        </div>
+      </div>
+      </div>
+
+
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+
+
+
+  </div>
+</div>
+

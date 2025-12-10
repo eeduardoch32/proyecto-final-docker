@@ -1,0 +1,144 @@
+<div class="bg-gray-100 font-sans min-h-screen py-10">
+  <div class="grid grid-cols-12 gap-4 px-6">
+
+    <!-- Título principal centrado -->
+    <div class="col-span-12 mb-4">
+      <h1 class="text-2xl font-bold text-center text-gray-800">
+        <i class="fas fa-upload mr-2"></i>GESTIÓN DE AUDIOS
+      </h1>
+      <div class="w-200 h-1 bg-gray-300 mt-2 rounded"></div>
+    </div>
+
+    <!-- FILTROS DE BÚSQUEDA -->
+    <div class="col-span-12 mb-4 p-4 bg-white rounded shadow border border-gray-300">
+      <div class="grid grid-cols-12 gap-4 items-end">
+        <!-- Agente -->
+        <div class="col-span-3">
+          <label class="block text-black mb-1">Agente:</label>
+          <p-dropdown
+            [options]="agenteOptions"
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="filtros.id_agente">
+          </p-dropdown>
+        </div>
+
+        <!-- Fecha inicio -->
+        <div class="col-span-3">
+          <label class="block text-black mb-1">Fecha Inicio:</label>
+          <input
+            type="date"
+            class="block border border-gray-300 rounded px-4 py-2 w-full"
+            [(ngModel)]="filtros.fecha_inicio">
+        </div>
+
+        <!-- Fecha fin -->
+        <div class="col-span-3">
+          <label class="block text-black mb-1">Fecha Fin:</label>
+          <input
+            type="date"
+            class="block border border-gray-300 rounded px-4 py-2 w-full"
+            [(ngModel)]="filtros.fecha_fin">
+        </div>
+
+        <!-- Estado -->
+        <div class="col-span-3">
+          <label class="block text-black mb-1">Estado:</label>
+          <p-dropdown
+            [options]="estadoOptions"
+            optionLabel="label"
+            optionValue="value"
+            [(ngModel)]="filtros.id_estado">
+          </p-dropdown>
+        </div>
+
+        <!-- Botones alineados a la derecha -->
+        <div class="col-span-12 flex justify-end gap-2 mt-2">
+          <button pButton type="button" icon="pi pi-search" label="Buscar"
+                  class="p-button-sm p-button-primary" (click)="buscarAudios()"></button>
+
+          <button pButton type="button" icon="pi pi-times" label="Limpiar"
+                  class="p-button-sm p-button-secondary" (click)="limpiarFiltros()"></button>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    <!-- Col-5: Sección de carga -->
+    <div class="col-span-12 rounded-xl shadow border border-gray-300 overflow-hidden w-full">
+
+
+      <!-- Botón para abrir modal -->
+      <button pButton label="Subir Audio Manual" icon="pi pi-upload" (click)="modalManual.show()"></button>
+
+
+      <!-- Selector del modal -->
+      <app-upload-manual #modalManual (uploaded)="recargarLista()"></app-upload-manual>
+
+
+
+
+      <p-table [value]="audios"
+               [paginator]="true"
+               [rows]="10"
+               [rowsPerPageOptions]="[5, 10, 20, 50]"
+               [responsiveLayout]="'scroll'"
+               [lazy]="false">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Nombre</th>
+            <th>Fecha Grabación</th>
+            <th>Duración (seg)</th>
+            <th>Formato</th>
+            <th>Agente</th>
+            <th>Estado</th>
+            <th style="padding: 0; margin: 0;">Acciones</th>
+            <th style="padding: 0; margin: 0;"></th>
+            <th style="padding: 0; margin: 0;"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row>
+          <tr>
+            <td>{{ row.nombre_archivo }}</td>
+            <td>{{ row.fecha_grabacion | date: 'dd/MM/yyyy hh:mm'  }}</td>
+            <td>{{ row.duracion }}</td>
+            <td>{{ row.formato }}</td>
+            <td>{{ row.agente.nombre }}</td>
+            <td>{{ row.estado.nombre_estado }}</td>
+            <td style="padding: 0; margin: 0;">
+
+              <button
+                *ngIf="row.estado.id_estado === 1"
+                pButton type="button"
+                (click)="validarAudio(row.id_audio)">Validar</button>
+
+            </td>
+
+            <td style="padding: 0; margin: 0;">
+              <button
+                *ngIf="[1,3,4,5].includes(row.estado.id_estado)"
+                pButton type="button" class="p-button-danger p-button-sm" icon="pi pi-trash"
+                (click)="confirmarAnulacion(row.id_audio)"></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+    </div>
+
+
+  </div>
+</div>
+
+
+
+
+<!-- Spinner overlay -->
+<div class="overlay-loading" *ngIf="loadingTranscripcion">
+  <p-progressSpinner></p-progressSpinner>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>

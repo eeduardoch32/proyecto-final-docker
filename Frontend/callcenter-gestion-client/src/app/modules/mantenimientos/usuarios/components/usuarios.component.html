@@ -1,0 +1,99 @@
+<br/>
+<p-button label="Nuevo Usuario" icon="pi pi-plus" (click)="openNew()" styleClass="p-button-success mb-3"></p-button>
+
+<p-table [value]="usuarios">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Usuario</th>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Email</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.username }}</td>
+      <td>{{ row.nombres }}</td>
+      <td>{{ row.apellidos }}</td>
+      <td>{{ row.email }}</td>
+      <td>{{ row.estado }}</td>
+
+      <td>
+        <button pButton icon="pi pi-pencil" (click)="editUsuario(row)" class="p-button-sm mr-2"></button>
+        <button pButton icon="pi pi-trash" (click)="deleteUsuarioConfirm(row)" class="p-button-danger p-button-sm mr-2"></button>
+        <button pButton icon="pi pi-calendar" (click)="openCobertura(row)" class="p-button-help p-button-sm" label="Cobertura"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Usuario" [(visible)]="usuarioDialog" [modal]="true" [style]="{width: '500px'}">
+
+
+  <div class="cobertura-grid">
+
+
+      <label for="username">Usuario</label>
+      <input pInputText id="username" [(ngModel)]="usuario.username" required />
+
+
+      <label for="cod_perfil">Perfil</label>
+      <p-dropdown id="cod_perfil" [(ngModel)]="usuario.cod_perfil"
+                  [options]="[
+                    { label: 'ADMINISTRADOR', value: 'CC_ADMIN' },
+                    { label: 'SUPERVISOR', value: 'CC_SUPERVISOR' },
+                    { label: 'GERENTE', value: 'CC_GERENTE' }
+                  ]"
+                  placeholder="Seleccione perfil">
+      </p-dropdown>
+
+
+
+      <label for="nombres">Nombres</label>
+      <input pInputText id="nombres" name="nombres" [(ngModel)]="usuario.nombres" />
+
+
+      <label for="apellidos">Apellidos</label>
+      <input pInputText id="apellidos" name="apellidos" [(ngModel)]="usuario.apellidos" />
+
+
+
+
+      <label for="email">Email</label>
+      <input pInputText id="email" name="email" [(ngModel)]="usuario.email" />
+
+
+
+
+
+  </div>
+  <p-footer>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveUsuario()" autofocus></button>
+  </p-footer>
+</p-dialog>
+
+<p-dialog header="Cobertura de Usuario" [(visible)]="coberturaDialog" [modal]="true"
+          [style]="{width: '500px'}"
+          [contentStyle]="{'overflow':'visible'}">
+
+  <div class="cobertura-grid">
+    <label>Username</label>
+    <span>{{ cobertura.username }}</span>
+
+    <label for="fec_inicio">Fecha Inicio</label>
+    <p-calendar id="fec_inicio" [(ngModel)]="cobertura.fec_inicio" dateFormat="dd/mm/yy" [showIcon]="true"></p-calendar>
+
+    <label for="fec_fin">Fecha Fin</label>
+    <p-calendar id="fec_fin" [(ngModel)]="cobertura.fec_fin" dateFormat="dd/mm/yy" [showIcon]="true"></p-calendar>
+  </div>
+
+  <p-footer>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveCobertura()" autofocus></button>
+  </p-footer>
+</p-dialog>
+
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

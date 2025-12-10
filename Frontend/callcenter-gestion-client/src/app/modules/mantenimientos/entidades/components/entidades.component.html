@@ -1,0 +1,91 @@
+<br/>
+<p-button label="Nueva Entidad" icon="pi pi-plus" (click)="openNew()" styleClass="p-button-success mb-3"></p-button>
+
+<p-table [value]="entidades">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>TipoDocumento</th>
+      <th>Numero TipoDocumento</th>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Razon Social</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.nom_tipo_documento }}</td>
+      <td>{{ row.num_tipo_documento }}</td>
+      <td>{{ row.nombres }}</td>
+      <td>{{ row.apellidos }}</td>
+      <td>{{ row.razon_social }}</td>
+      <td>
+        <span [ngClass]="{'text-green-600': row.activo === true, 'text-red-600': row.activo === false}">
+            {{ row.activo === true ? 'Activo' : 'Inactivo' }}
+          </span>
+      </td>
+      <td>
+        <button pButton icon="pi pi-pencil" (click)="editEntidad(row)" class="p-button-sm mr-2"></button>
+        <button pButton icon="pi pi-trash" (click)="deleteEntidadConfirm(row)" class="p-button-danger p-button-sm"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Entidad" [(visible)]="entidadDialog" [modal]="true"
+          [style]="{ width: '700px', height: '550px' }"
+          [contentStyle]="{ 'overflow-y': 'auto' }">
+  <div class="p-fluid form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+  <div class="field">
+      <label for="id_tipo_documento">Tipo de Documento</label>
+        <p-dropdown
+          [options]="tiposDocumento"
+          [(ngModel)]="entidad.id_tipo_documento"
+          optionLabel="label"
+          optionValue="value"
+          inputId="id_tipo_documento">
+        </p-dropdown>
+
+    </div>
+
+    <div class="field">
+      <label for="num_tipo_documento">NumTipoDocumento</label>
+      <input pInputText id="num_tipo_documento" name="num_tipo_documento" type="text" [(ngModel)]="entidad.num_tipo_documento" />
+    </div>
+
+    <div class="field" *ngIf="esDNI()">
+      <label for="nombres">Nombres</label>
+      <input pInputText id="nombres" name="nombres" type="text" [(ngModel)]="entidad.nombres" />
+    </div>
+
+    <div class="field" *ngIf="esDNI()">
+      <label for="apellidos">Apellidos</label>
+      <input pInputText id="apellidos" name="apellidos" type="text" [(ngModel)]="entidad.apellidos" />
+    </div>
+
+    <div class="field" *ngIf="esRUC()">
+      <label for="razon_social">Razon Social</label>
+      <input pInputText id="razon_social" name="razon_social" type="text" [(ngModel)]="entidad.razon_social" />
+    </div>
+
+    <div class="field">
+      <label for="activo">Estado</label>
+      <p-dropdown
+        id="activo"
+        [options]="estados"
+        [(ngModel)]="entidad.activo"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Seleccione estado">
+      </p-dropdown>
+    </div>
+  </div>
+  <br/>
+  <p-footer>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveEntidad()" autofocus></button>
+  </p-footer>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>
