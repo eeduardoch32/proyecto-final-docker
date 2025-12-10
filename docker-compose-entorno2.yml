@@ -1,0 +1,84 @@
+services:
+  fastapi:
+    image: fastapi:1.0.0
+    container_name: fastapi_app
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASS}@${MONGO_HOST}:27017/${MONGO_DB}?authSource=admin
+    depends_on:
+      - postgres_db
+      - mongo_db
+    networks:
+      - backend
+    volumes:
+      # Monta tu código local en /data
+      - fastapi_data:/data
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  postgres_db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 5
+
+  mongo_db:
+    image: mongo:7
+    container_name: mongo_db
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend/callcenter-gestion-client
+      dockerfile: Dockerfile
+    container_name: callcenter_frontend
+    ports:
+      - "80:80"
+    networks:
+      - backend
+
+
+volumes:
+  postgres_data:
+    name: my_postgres_volume
+  mongo_data:
+    name: my_mongo_volume
+  fastapi_data:
+    name: my_fastapi_volume
+
+networks:
+  backend:
